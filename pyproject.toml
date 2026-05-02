@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "restt"
+version = "0.1.0"
+description = "Residual Tensor Train experiments for Debutanizer regression"
+readme = "README.md"
+requires-python = ">=3.9,<3.11"
+dependencies = [
+    "torch>=2.2,<2.3",
+    "torchvision>=0.17,<0.18",
+    "opencv-python>=4.10,<4.11",
+    "numpy>=1.26,<2",
+    "pandas>=2.3,<2.4",
+    "scikit-learn>=1.6,<1.7",
+    "scipy>=1.13,<1.14",
+    "matplotlib>=3.9,<3.10",
+]
+
+[project.scripts]
+restt-train = "restt.training:main"
+
+[tool.setuptools]
+packages = ["restt"]
