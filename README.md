@@ -62,7 +62,7 @@ problem. In this repository:
 | Model | Input used for prediction | Uses historical target `y`? | Notes |
 | --- | --- | --- | --- |
 | ResTT | 20-step windows of `u1`-`u7` | No | Applies the trigonometric feature map before the ResTT layer. |
-| LSTM | Engineered lag features from `u1`-`u7`, then a 20-step sequence window | No | Lag features include current, 5-step, 7-step, and 9-step lags for each process variable. |
+| LSTM | 20-step windows of `u1`-`u7` | No | Uses the same raw process-variable window as the other baselines for fair comparison. |
 | SLSTM | 20-step windows of `u1`-`u7` | No | The internal variable named `y_t` is taken from the last input feature `u7`, not from target `y`. |
 | VA-LSTM | 20-step windows of `u1`-`u7` | No | Adds variable attention over process variables. |
 | STA-LSTM | 20-step windows of `u1`-`u7` | No | The temporal module receives a feedback-like value derived from input feature `u7`, not target `y`. |
@@ -201,7 +201,7 @@ predictions on the same final 460 test samples.
 | Model | Samples | Native Samples | Best Epoch | MSE | RMSE | MAE | R2 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | ResTT | 460 | 460 | 126 | 0.010020 | 0.100099 | 0.083932 | 0.762171 |
-| LSTM | 460 | 460 | 2 | 0.012741 | 0.112876 | 0.089578 | 0.697580 |
+| LSTM | 460 | 460 | 12 | 0.015009 | 0.122510 | 0.100574 | 0.643754 |
 | SLSTM | 460 | 460 | 10 | 0.016395 | 0.128044 | 0.103283 | 0.610846 |
 | VA-LSTM | 460 | 479 | 14 | 0.013834 | 0.117616 | 0.094519 | 0.671649 |
 | STA-LSTM | 460 | 479 | 16 | 0.011953 | 0.109329 | 0.089250 | 0.716292 |

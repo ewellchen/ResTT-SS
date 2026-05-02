@@ -210,36 +210,21 @@ if __name__ == '__main__':
     print('data.shape = ', data.shape, '\n')
 
     data = np.array(data)
-    # 前五列
-    x = data[:, 0:len(data[0]) - 1]
-    # 最后一列
-    y = data[:, len(data[0]) - 1]
+    x_temp = data[:, 0:7]
+    y_temp = data[:, 7].reshape(-1, 1)
 
-    untrainInputdata = np.zeros(shape=[2385, 28], dtype=float)
-    targetOutputdata = np.zeros(shape=[2385, 1])
+    train_size = int(data.shape[0] * 0.8)
+    seq_len = 20
+    X_train = x_temp[:train_size, :]
+    y_train = y_temp[:train_size]
+    X_test = x_temp[train_size:, :]
+    y_test = y_temp[train_size:]
 
-    for i in range(9, 2394):
-        untrainInputdata[i-9, :] = [x[i, 0], x[i-5, 0], x[i-7, 0], x[i-9, 0],
-                                    x[i, 1], x[i-5, 1], x[i-7, 1], x[i-9, 1],
-                                    x[i, 2], x[i-5, 2], x[i-7, 2], x[i-9, 2],
-                                    x[i, 3], x[i-5, 3], x[i-7, 3], x[i-9, 3],
-                                    x[i, 4], x[i-5, 4], x[i-7, 4], x[i-9, 4],
-                                    x[i, 5], x[i-5, 5], x[i-7, 5], x[i-9, 5],
-                                    x[i, 6], x[i-5, 6], x[i-7, 6], x[i-9, 6], ]
-        targetOutputdata[i-9] = y[i]
-
-    # X_train, X_test, y_train, y_test
-    n = int(data.shape[0]*0.8)
-    X_train = untrainInputdata[0:n - 9, :]
-    y_train = targetOutputdata[0:n - 9]
-    X_test = untrainInputdata[n - 9:len(untrainInputdata), :]
-    y_test = targetOutputdata[n - 9:len(targetOutputdata)]
-
-    mdl = LSTMModel(X_train.shape[1], y_train.shape[1], (256,), n_epoch=50, seq_len=20).fit(
+    mdl = LSTMModel(X_train.shape[1], y_train.shape[1], (256,), n_epoch=50, seq_len=seq_len).fit(
         X_train,
         y_train,
         eval_X=X_test,
-        eval_y=y_test[19:],
+        eval_y=y_test[seq_len - 1:],
         output_path='outputs/lstm.npy',
         checkpoint_path='outputs/checkpoints/LSTM_best.pt',
     )
@@ -247,7 +232,7 @@ if __name__ == '__main__':
     y_pred = mdl.best_prediction if mdl.best_prediction is not None else mdl.predict(X_test)
     np.save('outputs/lstm.npy', y_pred)
 
-    y_eval = y_test[19:]
+    y_eval = y_test[seq_len - 1:]
     mse = mean_squared_error(y_eval, y_pred)
     rmse = math.sqrt(mse)
     mae = float(np.mean(np.abs(y_eval.reshape(-1, 1) - y_pred)))
